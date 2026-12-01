@@ -51,8 +51,7 @@ dotnet build -t:Run -f net10.0-maccatalyst    # Mac app, no simulator needed
 dotnet build -t:Run -f net10.0-android        # Android emulator, device or Waydroid
 ```
 
-See [`ThreadPulse/README.md`](ThreadPulse/README.md) for Linux/Waydroid setup, a code map, and a
-3-minute presenter script.
+See [`ThreadPulse/README.md`](ThreadPulse/README.md) for Linux/Waydroid setup and a code map.
 
 ## Group members
 

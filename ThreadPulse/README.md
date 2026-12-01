@@ -31,6 +31,8 @@ dotnet build -t:Run -f net10.0-maccatalyst
 dotnet build -t:Run -f net10.0-android
 ```
 
+Or open the folder in Visual Studio Code with the .NET MAUI extension, or in JetBrains Rider, and pick an iOS simulator.
+
 On Linux only the Android target is built (Apple workloads don't exist there).
 
 ### Linux + Waydroid (tested)
@@ -46,21 +48,6 @@ adb connect $(waydroid status | awk '/IP address/{print $3}'):5555   # accept th
 dotnet build -t:Run -f net10.0-android \
   -p:AndroidSdkDirectory=$HOME/Android/Sdk -p:JavaSdkDirectory=$JAVA_HOME
 ```
-
-Or open the folder in Visual Studio Code with the .NET MAUI extension, or in JetBrains Rider, and pick an iOS simulator.
-
-## Presenter script (~3 minutes)
-
-1. **Point at the heartbeat.** "The ring and the clock are drawn by the main thread, about 60 times a second."
-2. **Demo 1.** Tap *Run on main thread*, then tap *Tap test* a few times. The ring and clock stop for 3 s,
-   the status turns red ("Frozen for 3.0 s"), and the queued taps all land at once afterwards.
-   "This is what users see when we do slow work on the main thread."
-3. **Demo 2.** Tap *Run in background*. The ring keeps spinning and *Tap test* still responds.
-   Point at the hand-off chips: **START main #1 → WORK worker #N → RESULT main #1**.
-   That is `Task.Run` plus `await` returning to the main thread. Run it again and tap *Cancel* halfway.
-4. **Demo 3.** Tap *Run 3 tasks in parallel*. Each bar shows a different worker thread. Total ≈ 2.5 s
-   instead of 6 s one after another.
-5. **Activity log.** Shows which thread did what. Only `main` lines ever touch the UI.
 
 ## Code map
 
