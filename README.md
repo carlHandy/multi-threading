@@ -11,10 +11,10 @@ thread is blocked, the ring and the clock stop, and the app measures how long th
 
 ## Demo video
 
-<a href="demo.mp4"><img src="docs/screenshots/demo-poster.png" width="240" alt="Demo video: click to play"></a>
+<img src="docs/demo.gif" width="400" alt="ThreadPulse demo: the main-thread freeze, Task.Run with cancellation, parallel tasks and the activity log">
 
-**[▶ Watch the 45-second demo (demo.mp4)](demo.mp4)**: the main-thread freeze, `Task.Run` with
-cancellation, parallel tasks, and the thread-labelled activity log, with captions.
+The 45-second demo shows the main-thread freeze, `Task.Run` with cancellation, parallel tasks, and
+the thread-labelled activity log. Full-quality version: [demo.mp4](demo.mp4).
 
 ## Screenshots
 
