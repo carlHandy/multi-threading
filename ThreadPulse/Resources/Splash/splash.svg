@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <!-- three "threads" running side by side -->
+  <g fill="none" stroke-linecap="round" stroke-width="26">
+    <path d="M140 160 H316" stroke="#38BDF8"/>
+    <path d="M140 228 H280" stroke="#34D399"/>
+    <path d="M140 296 H240" stroke="#A78BFA"/>
+  </g>
+</svg>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ThreadPulse.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- Palette -->
+            <Color x:Key="Bg">#0B1020</Color>
+            <Color x:Key="CardBg">#151B36</Color>
+            <Color x:Key="CardStroke">#252E52</Color>
+            <Color x:Key="CodeBg">#0A0E1C</Color>
+            <Color x:Key="TextPrimary">#F1F5F9</Color>
+            <Color x:Key="TextMuted">#94A3B8</Color>
+            <Color x:Key="Red">#FB7185</Color>
+            <Color x:Key="Green">#34D399</Color>
+            <Color x:Key="Purple">#A78BFA</Color>
+            <Color x:Key="Blue">#38BDF8</Color>
+
+            <OnPlatform x:Key="Mono" x:TypeArguments="x:String">
+                <On Platform="iOS, MacCatalyst" Value="Menlo" />
+                <On Platform="Android" Value="monospace" />
+            </OnPlatform>
+
+            <!-- Gradients -->
+            <LinearGradientBrush x:Key="PageGradient" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#0B1020" Offset="0" />
+                <GradientStop Color="#17113A" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="RedGradient" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#F43F5E" Offset="0" />
+                <GradientStop Color="#FB923C" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GreenGradient" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#059669" Offset="0" />
+                <GradientStop Color="#34D399" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="PurpleGradient" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#7C3AED" Offset="0" />
+                <GradientStop Color="#6366F1" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="BlueGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#38BDF8" Offset="0" />
+                <GradientStop Color="#A78BFA" Offset="1" />
+            </LinearGradientBrush>
+
+            <!-- Styles -->
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource CardBg}" />
+                <Setter Property="Stroke" Value="{StaticResource CardStroke}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Padding" Value="18" />
+            </Style>
+
+            <Style x:Key="Code" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource CodeBg}" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="Padding" Value="12,10" />
+            </Style>
+
+            <Style x:Key="CodeText" TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource Mono}" />
+                <Setter Property="FontSize" Value="11.5" />
+                <Setter Property="TextColor" Value="#C7D2FE" />
+            </Style>
+
+            <Style x:Key="Track" TargetType="Border">
+                <Setter Property="HeightRequest" Value="10" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="BackgroundColor" Value="#22FFFFFF" />
+            </Style>
+
+            <Style x:Key="Eyebrow" TargetType="Label">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CharacterSpacing" Value="1.5" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+            </Style>
+
+            <Style x:Key="CardTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+            </Style>
+
+            <Style x:Key="Body" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+                <Setter Property="LineHeight" Value="1.2" />
+            </Style>
+
+            <Style x:Key="Pill" TargetType="Button">
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="HeightRequest" Value="50" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

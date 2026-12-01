@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ThreadPulse"
+             x:Class="ThreadPulse.MainPage"
+             Title="ThreadPulse"
+             Background="{StaticResource PageGradient}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,12,20,48" Spacing="16">
+
+            <!-- ───────────── Header ───────────── -->
+            <VerticalStackLayout Spacing="6" Margin="0,4,0,4">
+                <Label Text="MULTI-THREADING IN iOS · .NET MAUI"
+                       Style="{StaticResource Eyebrow}"
+                       TextColor="{StaticResource Blue}" />
+                <Label Text="Keep the main thread free"
+                       FontSize="28" FontAttributes="Bold" />
+                <Label Style="{StaticResource Body}"
+                       Text="Watch the heartbeat while you run each demo. If the ring stops spinning and the clock stops ticking, the UI thread is blocked." />
+            </VerticalStackLayout>
+
+            <!-- ───────────── Heartbeat (lives on the main thread) ───────────── -->
+            <Border Style="{StaticResource Card}" StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18">
+                        <Grid WidthRequest="72" HeightRequest="72" VerticalOptions="Center">
+                            <Ellipse Stroke="#22FFFFFF" StrokeThickness="6" />
+                            <Ellipse x:Name="Ring"
+                                     Stroke="{StaticResource BlueGradient}"
+                                     StrokeThickness="6"
+                                     StrokeDashArray="11,24"
+                                     StrokeLineCap="Round" />
+                            <Label Text="UI" FontSize="14" FontAttributes="Bold"
+                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                   TextColor="{StaticResource TextMuted}" />
+                        </Grid>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                            <Label Text="UI THREAD HEARTBEAT" Style="{StaticResource Eyebrow}" />
+                            <Label x:Name="ClockLabel" Text="00:00:00.000"
+                                   FontFamily="{StaticResource Mono}"
+                                   FontSize="24" FontAttributes="Bold" />
+                            <HorizontalStackLayout Spacing="6">
+                                <Ellipse x:Name="StatusDot" Fill="#34D399"
+                                         WidthRequest="8" HeightRequest="8"
+                                         VerticalOptions="Center" />
+                                <Label x:Name="StatusLabel" Text="Responsive"
+                                       FontSize="13" TextColor="{StaticResource Green}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource CardStroke}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                            <Label Text="LONGEST FREEZE" Style="{StaticResource Eyebrow}" />
+                            <Label x:Name="FreezeLabel" Text="0 ms"
+                                   FontFamily="{StaticResource Mono}"
+                                   FontSize="18" FontAttributes="Bold"
+                                   TextColor="{StaticResource Green}" />
+                        </VerticalStackLayout>
+                        <Button x:Name="TapButton" Grid.Column="1"
+                                Text="Tap test · 0"
+                                Style="{StaticResource Pill}"
+                                HeightRequest="44" FontSize="14" Padding="18,0"
+                                BackgroundColor="#26FFFFFF"
+                                Clicked="OnTapClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ───────────── Demo 1: blocking ───────────── -->
+            <Border Style="{StaticResource Card}" StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="10">
+                        <Border BackgroundColor="#2EFB7185" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 8" Padding="8,3">
+                            <Label Text="DEMO 1" FontSize="11" FontAttributes="Bold"
+                                   TextColor="{StaticResource Red}" />
+                        </Border>
+                        <Label Text="✗  Don't do this" FontSize="13" VerticalOptions="Center"
+                               TextColor="{StaticResource Red}" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Slow work on the main thread" Style="{StaticResource CardTitle}" />
+                    <Label Style="{StaticResource Body}"
+                           Text="Counts prime numbers for 3 seconds directly on the UI thread, like calling a slow download synchronously. Try tapping during the freeze." />
+
+                    <Border Style="{StaticResource Code}" StrokeShape="RoundRectangle 12">
+                        <Label Style="{StaticResource CodeText}"
+                               Text="// runs ON the main thread&#10;long primes = CountPrimes();&#10;ResultLabel.Text = primes.ToString();" />
+                    </Border>
+
+                    <Button x:Name="BlockButton"
+                            Text="Run on main thread"
+                            Style="{StaticResource Pill}"
+                            Background="{StaticResource RedGradient}"
+                            Clicked="OnBlockClicked" />
+
+                    <Label x:Name="BlockResult" Style="{StaticResource Body}" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ───────────── Demo 2: Task.Run + async/await ───────────── -->
+            <Border Style="{StaticResource Card}" StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="10">
+                        <Border BackgroundColor="#2E34D399" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 8" Padding="8,3">
+                            <Label Text="DEMO 2" FontSize="11" FontAttributes="Bold"
+                                   TextColor="{StaticResource Green}" />
+                        </Border>
+                        <Label Text="✓  Do this" FontSize="13" VerticalOptions="Center"
+                               TextColor="{StaticResource Green}" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Task.Run + async/await" Style="{StaticResource CardTitle}" />
+                    <Label Style="{StaticResource Body}"
+                           Text="The same 3 seconds of work runs on a background thread. The UI keeps animating, progress comes back to the main thread, and you can cancel." />
+
+                    <Border Style="{StaticResource Code}" StrokeShape="RoundRectangle 12">
+                        <Label Style="{StaticResource CodeText}"
+                               Text="// work runs on a background thread&#10;var primes = await Task.Run(() =>&#10;    CountPrimes(progress, token));&#10;// after await: back on the main thread&#10;ResultLabel.Text = primes.ToString();" />
+                    </Border>
+
+                    <!-- Thread hand-off: main → worker → main -->
+                    <Grid x:Name="FlowGrid" IsVisible="False"
+                          ColumnDefinitions="*,Auto,*,Auto,*" ColumnSpacing="6">
+                        <Border Grid.Column="0" BackgroundColor="#1A38BDF8" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10" Padding="6,6">
+                            <VerticalStackLayout>
+                                <Label Text="START" Style="{StaticResource Eyebrow}" FontSize="9" HorizontalOptions="Center" />
+                                <Label x:Name="FlowStart" Text="…" FontSize="12" FontAttributes="Bold"
+                                       TextColor="{StaticResource Blue}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label Grid.Column="1" Text="→" VerticalOptions="Center" TextColor="{StaticResource TextMuted}" />
+                        <Border Grid.Column="2" BackgroundColor="#1A34D399" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10" Padding="6,6">
+                            <VerticalStackLayout>
+                                <Label Text="WORK" Style="{StaticResource Eyebrow}" FontSize="9" HorizontalOptions="Center" />
+                                <Label x:Name="FlowWork" Text="…" FontSize="12" FontAttributes="Bold"
+                                       TextColor="{StaticResource Green}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label Grid.Column="3" Text="→" VerticalOptions="Center" TextColor="{StaticResource TextMuted}" />
+                        <Border Grid.Column="4" BackgroundColor="#1A38BDF8" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10" Padding="6,6">
+                            <VerticalStackLayout>
+                                <Label Text="RESULT" Style="{StaticResource Eyebrow}" FontSize="9" HorizontalOptions="Center" />
+                                <Label x:Name="FlowEnd" Text="…" FontSize="12" FontAttributes="Bold"
+                                       TextColor="{StaticResource Blue}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Border Style="{StaticResource Track}" StrokeShape="RoundRectangle 5" VerticalOptions="Center">
+                            <BoxView x:Name="BgFill" Background="{StaticResource GreenGradient}"
+                                     AnchorX="0" ScaleX="0" />
+                        </Border>
+                        <Label x:Name="BgPercent" Grid.Column="1" Text="0%"
+                               FontFamily="{StaticResource Mono}" FontSize="13"
+                               WidthRequest="44" HorizontalTextAlignment="End"
+                               TextColor="{StaticResource TextMuted}" />
+                    </Grid>
+
+                    <Button x:Name="BgButton"
+                            Text="Run in background"
+                            Style="{StaticResource Pill}"
+                            Background="{StaticResource GreenGradient}"
+                            Clicked="OnBackgroundClicked" />
+
+                    <Label x:Name="BgResult" Style="{StaticResource Body}" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ───────────── Demo 3: parallel tasks ───────────── -->
+            <Border Style="{StaticResource Card}" StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="10">
+                        <Border BackgroundColor="#2EA78BFA" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 8" Padding="8,3">
+                            <Label Text="DEMO 3" FontSize="11" FontAttributes="Bold"
+                                   TextColor="{StaticResource Purple}" />
+                        </Border>
+                        <Label Text="Concurrency" FontSize="13" VerticalOptions="Center"
+                               TextColor="{StaticResource Purple}" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Three tasks at once" Style="{StaticResource CardTitle}" />
+                    <Label Style="{StaticResource Body}"
+                           Text="A feed screen loads an image, a profile and messages. Each runs on its own worker thread and reports back with MainThread.BeginInvokeOnMainThread." />
+
+                    <Border Style="{StaticResource Code}" StrokeShape="RoundRectangle 12">
+                        <Label Style="{StaticResource CodeText}"
+                               Text="await Task.WhenAll(&#10;    Task.Run(LoadImage),&#10;    Task.Run(LoadProfile),&#10;    Task.Run(LoadMessages));" />
+                    </Border>
+
+                    <!-- Job rows -->
+                    <VerticalStackLayout Spacing="10">
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="5">
+                            <Label Text="🖼  Image" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="ImageInfo" Grid.Column="1" Text="waiting"
+                                   FontFamily="{StaticResource Mono}" FontSize="11"
+                                   TextColor="{StaticResource TextMuted}" />
+                            <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Track}" StrokeShape="RoundRectangle 5">
+                                <BoxView x:Name="ImageFill" Background="{StaticResource PurpleGradient}" AnchorX="0" ScaleX="0" />
+                            </Border>
+                        </Grid>
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="5">
+                            <Label Text="👤  Profile" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="ProfileInfo" Grid.Column="1" Text="waiting"
+                                   FontFamily="{StaticResource Mono}" FontSize="11"
+                                   TextColor="{StaticResource TextMuted}" />
+                            <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Track}" StrokeShape="RoundRectangle 5">
+                                <BoxView x:Name="ProfileFill" Background="{StaticResource PurpleGradient}" AnchorX="0" ScaleX="0" />
+                            </Border>
+                        </Grid>
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="5">
+                            <Label Text="💬  Messages" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="MessagesInfo" Grid.Column="1" Text="waiting"
+                                   FontFamily="{StaticResource Mono}" FontSize="11"
+                                   TextColor="{StaticResource TextMuted}" />
+                            <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Track}" StrokeShape="RoundRectangle 5">
+                                <BoxView x:Name="MessagesFill" Background="{StaticResource PurpleGradient}" AnchorX="0" ScaleX="0" />
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <Button x:Name="ParallelButton"
+                            Text="Run 3 tasks in parallel"
+                            Style="{StaticResource Pill}"
+                            Background="{StaticResource PurpleGradient}"
+                            Clicked="OnParallelClicked" />
+
+                    <Label x:Name="ParallelResult" Style="{StaticResource Body}" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ───────────── Activity log ───────────── -->
+            <Border Style="{StaticResource Card}" StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="ACTIVITY LOG · WHICH THREAD DID WHAT" Style="{StaticResource Eyebrow}" />
+                    <VerticalStackLayout x:Name="LogList" Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="local:LogEntry">
+                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8">
+                                    <Label Text="{Binding Time}"
+                                           FontFamily="{StaticResource Mono}" FontSize="11"
+                                           TextColor="{StaticResource TextMuted}" />
+                                    <Label Grid.Column="1" Text="{Binding Thread}"
+                                           FontFamily="{StaticResource Mono}" FontSize="11"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding Accent}" />
+                                    <Label Grid.Column="2" Text="{Binding Message}" FontSize="12" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Tech Mavericks · DWA2101"
+                   HorizontalOptions="Center" FontSize="12"
+                   TextColor="{StaticResource TextMuted}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
